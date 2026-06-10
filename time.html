@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capsule - Let Them Cook</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #071026 !important;
+            background: linear-gradient(to top, #3a7bd5 0%, #2c4a5c 25%, #0f2027 55%, #071026 80%, #020514 100%) !important;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            user-select: none;
+        }
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: calc(100vh - 70px);
+            box-sizing: border-box;
+            padding: 40px;
+        }
+        .plain-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #080d1a;
+            border: 3px solid #ff7a30;
+            border-radius: 16px;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        .page-category {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #ff7a30;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 122, 48, 0.6);
+            letter-spacing: -0.05rem;
+            line-height: 1.1;
+        }
+        .page-divider {
+            width: 80px;
+            height: 4px;
+            background-color: #ff7a30;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        .page-desc {
+            font-size: 1rem;
+            color: #a4b3d6;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #060b18;
+            border-top: 3px solid #ff7a30; 
+            display: flex;
+            z-index: 50;
+        }
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #141f36;
+            color: #a4b3d6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav-btn:last-child {
+            border-right: none;
+        }
+        .nav-btn:hover {
+            background-color: #0d1526;
+            color: #ff7a30;
+        }
+        .nav-btn.active {
+            background-color: #080d1a;
+            color: #ff7a30;
+            font-weight: bold;
+        }
+        .btn-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-layout">
+        <div class="plain-container">
+            <span class="page-category">Dear Future Me</span>
+            <h1 class="page-title">THE TIME CAPSULE</h1>
+            <div class="page-divider"></div>
+            <p class="page-desc">Dear Neehal Jaswal,  <br>
+Hello future me, it is your past self. Here is some background information to remind you why you are reading this. It is June 9th, 2026, and I am completing the Design Unit 3 Cookbook assignment. In this project, in case you forgot, you made lassi, a smoothie, and shrimp salad. I hope you are still cooking food for your family and maybe even for your future family.
+<br>
+This assignment is not just for grades. It is about learning a life skill that actually matters. It is about moving away from relying on a system and becoming responsible for what you choose to eat. Remember that.
+<br>
+Thank you for reading. Best of luck in your future academics. I hope you learn from this assignment and carry it forward with you.
+<br>
+From,<br>
+Neehal Jaswal<br>
+To,<br>
+Future Neehal Jaswal  
+            </p>
+        </div>
+    </div>
+
+    <nav class="bottom-nav-bar">
+        <a href="mealone.html" class="nav-btn" title="Lassi">
+            <span class="btn-text">Lassi (The Heritage)</span>
+        </a>
+        
+        <a href="recipe.html" class="nav-btn" title="Smoothie">
+            <span class="btn-text">Smoothie (The 2026 Staple)</span>
+        </a>
+        
+        <a href="home.html" class="nav-btn" title="Home">
+            <span class="btn-text">3 (Home)</span>
+        </a>
+        
+        <a href="mealthree.html" class="nav-btn" title="Shrimp Salad">
+            <span class="btn-text">Shrimp Salad (The Future Goal)</span>
+        </a>
+        
+        <a href="time.html" class="nav-btn active" title="Time">
+            <span class="btn-text">Time (The Time Capsule)</span>
+        </a>
+    </nav>
+
+</body>
+</html>

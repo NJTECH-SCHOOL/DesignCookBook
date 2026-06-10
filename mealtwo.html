@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe - Let Them Cook</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #071026 !important;
+            background: linear-gradient(to top, #3a7bd5 0%, #2c4a5c 25%, #0f2027 55%, #071026 80%, #020514 100%) !important;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            user-select: none;
+        }
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: calc(100vh - 70px);
+            box-sizing: border-box;
+            padding: 20px;
+            gap: 20px;
+        }
+        .top-row {
+            display: flex;
+            flex: 4.5;
+            gap: 20px;
+            width: 100%;
+            min-height: 0;
+        }
+        .bottom-row {
+            display: flex;
+            flex: 5.5;
+            gap: 20px;
+            width: 100%;
+            min-height: 0;
+        }
+        .top-left-img-box {
+            flex: 1;
+            background-color: #080d1a;
+            border: 3px solid #ff7a30;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-left-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #080d1a;
+        }
+        .title-box {
+            flex: 1.5;
+            background-color: #080d1a;
+            border: 3px solid #ff7a30;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            min-width: 0;
+        }
+        .recipe-header-category {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #ff7a30;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .recipe-header-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 122, 48, 0.6);
+            letter-spacing: -0.05rem;
+            line-height: 1.1;
+        }
+        .recipe-header-divider {
+            width: 80px;
+            height: 4px;
+            background-color: #ff7a30;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        .recipe-header-desc {
+            font-size: 0.95rem;
+            color: #a4b3d6;
+            max-width: 450px;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .text-box {
+            flex: 1.5;
+            background-color: #080d1a;
+            border: 3px solid #ff7a30;
+            border-radius: 16px;
+            padding: 25px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden !important;
+            min-width: 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        .text-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        .text-box::-webkit-scrollbar-track {
+            background: #080d1a;
+            border-radius: 10px;
+        }
+        .text-box::-webkit-scrollbar-thumb {
+            background: #ff7a30;
+            border-radius: 10px;
+        }
+        .recipe-section-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ff7a30;
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            border-bottom: 2px solid #141f36;
+            padding-bottom: 6px;
+        }
+        .ingredients-list {
+            margin: 0 0 20px 0;
+            padding: 0;
+            list-style: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .ingredients-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #141f36;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .ingredients-list li span {
+            color: #ff7a30;
+            font-weight: 600;
+        }
+        .instructions-list {
+            margin: 0 0 25px 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step-counter;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .instructions-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .instructions-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 24px;
+            height: 24px;
+            background-color: #ff7a30;
+            color: #060b18;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+        .story-container {
+            background-color: #0c1426;
+            border-left: 4px solid #ff7a30;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .story-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+        }
+        .story-content {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #a4b3d6;
+            margin: 0;
+            font-style: italic;
+        }
+        .bottom-right-img-box {
+            flex: 1;
+            background-color: #080d1a;
+            border: 3px solid #ff7a30;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bottom-right-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #080d1a;
+        }
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #060b18;
+            border-top: 3px solid #ff7a30; 
+            display: flex;
+            z-index: 50;
+        }
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #141f36;
+            color: #a4b3d6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav-btn:last-child {
+            border-right: none;
+        }
+        .nav-btn:hover {
+            background-color: #0d1526;
+            color: #ff7a30;
+        }
+        .nav-btn.active {
+            background-color: #080d1a;
+            color: #ff7a30;
+            font-weight: bold;
+        }
+        .btn-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-layout">
+        <div class="top-row">
+            <div class="top-left-img-box">
+                <img src="20260609_203204.jpeg" alt="Fresh Ingredients">
+            </div>
+            <div class="title-box">
+                <span class="recipe-header-category">Drink</span>
+                <h1 class="recipe-header-title">Purple Turple Smoothie</h1>
+                <div class="recipe-header-divider"></div>
+                <p class="recipe-header-desc">A refreshing, healthy summer drink with the colour purple</p>
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="text-box">
+                <h2 class="recipe-section-title">Ingredients</h2>
+                <ul class="ingredients-list">
+                    <li>Orange Cuts<span>1</span></li>
+                    <li>Apple Cuts<span>1</span></li>
+                    <li>Frozen Mango Pieces<span>3 pieces</span></li>
+                    <li>Frozen Pineapple Pieces<span>4 pieces</span></li>
+                    <li>Frozen Blueberry<span>1/2 - 1 cup</span></li>
+                    <li>Water<span>500 ml for a 1 litre blender cup</span></li>
+                    <li>Banana Cuts<span>1</span></li>
+                    <li>Blender<span>To Blend Ingredients</span></li>
+                </ul>
+
+                <h2 class="recipe-section-title">Preparation</h2>
+                <ol class="instructions-list">
+                    <li>Cut all appropriately, especially when it comes to the fruits to peel of their outlair of skin.</li>
+                    <li>Place all ingredients in blender.</li>
+                    <li>Add water.</li>
+                    <li>Blend on high speed for 1 minutes.</li>
+                    <li>Done!</li>
+                </ol>
+
+                <h2 class="recipe-section-title">The 2026 Staple</h2>
+                <div class="story-container">
+                    <h3 class="story-title">Why is it popular?</h3>
+                    <p class="story-content">
+                        A purple turple smoothie is a fun bright blend that gets its bold purple color from blueberries and feels like something you invented on a happy accident day. It’s popular because it looks playful tastes sweet and gives off that little spark of “I made this myself” energy that people love.
+                    </p>
+                </div>
+            </div>
+            <div class="bottom-right-img-box">
+                <img src="20260609_203304.jpeg" alt="Purple Turple Smoothie">
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav-bar">
+        <a href="mealone.html" class="nav-btn" title="Lassi">
+            <span class="btn-text">Lassi (The Heritage)</span>
+        </a>
+        
+        <a href="recipe.html" class="nav-btn active" title="Smoothie">
+            <span class="btn-text">Smoothie (The 2026 Staple)</span>
+        </a>
+        
+        <a href="home.html" class="nav-btn" title="Home">
+            <span class="btn-text">3 (Home)</span>
+        </a>
+        
+        <a href="mealthree.html" class="nav-btn" title="Shrimp Salad">
+            <span class="btn-text">Shrimp Salad (The Future Goal)</span>
+        </a>
+        
+        <a href="time.html" class="nav-btn" title="Time">
+            <span class="btn-text">Time (The Time Capsule)</span>
+        </a>
+    </nav>
+
+</body>
+</html>

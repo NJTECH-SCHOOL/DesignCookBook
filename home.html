@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let Them Cook</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #071026 !important;
+            background: linear-gradient(to top, #3a7bd5 0%, #2c4a5c 25%, #0f2027 55%, #071026 80%, #020514 100%) !important;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            user-select: none;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: #071026 !important;
+            background: linear-gradient(to top, #3a7bd5 0%, #2c4a5c 25%, #0f2027 55%, #071026 80%, #020514 100%) !important;
+        }
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #060b18;
+            border-top: 3px solid #ff7a30; 
+            display: flex;
+            z-index: 50;
+        }
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #141f36;
+            color: #a4b3d6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav-btn:last-child {
+            border-right: none;
+        }
+        .nav-btn:hover {
+            background-color: #0d1526;
+            color: #ff7a30;
+        }
+        .nav-btn.active {
+            background-color: #080d1a;
+            color: #ff7a30;
+            font-weight: bold;
+        }
+        .btn-line {
+            width: 30px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 2px;
+            margin-bottom: 6px;
+        }
+        .btn-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <nav class="bottom-nav-bar">
+        <a href="mealone.html" class="nav-btn" title="Button 1">
+            <div class="btn-line"></div>
+            <span class="btn-text">Lassi (The Heritage)</span>
+        </a>
+        
+        <a href="mealtwo.html" class="nav-btn" title="Button 2">
+            <div class="btn-line"></div>
+            <span class="btn-text">Smoothie (The 2026 Staple)</span>
+        </a>
+        
+        <a href="home.html" class="nav-btn active" title="Home">
+            <div class="btn-line" style="background-color: #ff7a30;"></div>
+            <span class="btn-text">3 (Home)</span>
+        </a>
+        
+        <a href="mealthree.html" class="nav-btn" title="Button 4">
+            <div class="btn-line"></div>
+            <span class="btn-text">Shrimp Salad(The Future Goal)</span>
+        </a>
+        
+        <a href="time.html" class="nav-btn" title="Button 5">
+            <div class="btn-line"></div>
+            <span class="btn-text">Time (The Time Capsule)</span>
+        </a>
+    </nav>
+
+    <script>
+        let scene, camera, renderer, controls;
+        let sun1, sun2, sun3, imgPlaceholder;
+        let ambientLight, hemiLight, dirLight, glowLight;
+        let mountains = [];
+        let clock = new THREE.Clock();
+
+        window.onload = function() {
+            init3D();
+            animate();
+        };
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x071026, 0.015);
+
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.set(0, 3, 15);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(width, height);
+            renderer.setClearColor(0x000000, 0); 
+            container.appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxPolarAngle = Math.PI / 2 - 0.05; 
+            controls.minDistance = 6;
+            controls.maxDistance = 22;
+            controls.target.set(0, 1.5, 0);
+
+            ambientLight = new THREE.AmbientLight(0xffffff, 0.25);
+            scene.add(ambientLight);
+
+            hemiLight = new THREE.HemisphereLight(0x3a7bd5, 0x071026, 0.8);
+            scene.add(hemiLight);
+
+            dirLight = new THREE.DirectionalLight(0x00d2ff, 1.5);
+            dirLight.position.set(0, 8, -4);
+            scene.add(dirLight);
+
+            glowLight = new THREE.PointLight(0x00a8ff, 4, 30);
+            glowLight.position.set(0, 3, -1);
+            scene.add(glowLight);
+
+            const mountainMaterial = new THREE.MeshStandardMaterial({
+                color: 0x424651,       
+                roughness: 0.55,       
+                metalness: 0.35,       
+                flatShading: true
+            });
+
+            const mt1Geo = new THREE.ConeGeometry(8, 8.5, 4);
+            const mt1 = new THREE.Mesh(mt1Geo, mountainMaterial);
+            mt1.position.set(-6.5, -0.2, -1.2);
+            mt1.rotation.y = Math.PI / 4;
+            scene.add(mt1);
+            mountains.push(mt1);
+
+            const mt2Geo = new THREE.ConeGeometry(6.5, 6.5, 4);
+            const mt2 = new THREE.Mesh(mt2Geo, mountainMaterial);
+            mt2.position.set(6, -0.5, -1.8);
+            mt2.rotation.y = -Math.PI / 6;
+            scene.add(mt2);
+            mountains.push(mt2);
+
+            const mtCenterGeo = new THREE.ConeGeometry(10, 9, 4);
+            const mtCenter = new THREE.Mesh(mtCenterGeo, mountainMaterial);
+            mtCenter.position.set(0.5, -0.5, -3.5);
+            mtCenter.rotation.y = Math.PI / 5;
+            scene.add(mtCenter);
+            mountains.push(mtCenter);
+
+            sun1 = createGlowingSun("LET", 0x00a8ff, 0x00d2ff, 0xdeefff);
+            sun2 = createGlowingSun("THEM", 0xffaa00, 0xfff000, 0xffea00);
+            sun3 = createGlowingSun("COOK", 0xff3c00, 0xff9900, 0xffaa00);
+
+            sun1.position.set(-3.5, -6, -4.5);
+            sun2.position.set(0, -6, -4.5);
+            sun3.position.set(3.5, -6, -4.5);
+
+            scene.add(sun1);
+            scene.add(sun2);
+            scene.add(sun3);
+
+            imgPlaceholder = create3DImagePlaceholder();
+            imgPlaceholder.position.set(0, -7, -3.8);
+            scene.add(imgPlaceholder);
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function createGlowingSun(text, sunColor, glowColor, textColor) {
+            const group = new THREE.Group();
+
+            const sunGeo = new THREE.SphereGeometry(1.7, 32, 16);
+            const sunMat = new THREE.MeshBasicMaterial({
+                color: sunColor,
+                toneMapped: false
+            });
+            const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+            group.add(sunMesh);
+
+            const ringGeo = new THREE.RingGeometry(1.7, 2.3, 32);
+            const ringMat = new THREE.MeshBasicMaterial({
+                color: glowColor,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.7,
+                toneMapped: false
+            });
+            const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+            group.add(ringMesh);
+
+            const textCanvas = document.createElement('canvas');
+            const ctx = textCanvas.getContext('2d');
+            textCanvas.width = 512;
+            textCanvas.height = 512;
+
+            ctx.clearRect(0, 0, 512, 512);
+
+            ctx.font = 'bold 130px "Arial Black", "Impact", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 20;
+            ctx.lineJoin = 'round';
+            ctx.strokeText(text, 256, 256);
+
+            ctx.shadowColor = '#ffffff';
+            ctx.shadowBlur = 35;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(text, 256, 256);
+
+            const textTex = new THREE.CanvasTexture(textCanvas);
+            const textMat = new THREE.MeshBasicMaterial({
+                map: textTex,
+                transparent: true,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                toneMapped: false
+            });
+
+            const textGeo = new THREE.PlaneGeometry(2.5, 2.5);
+            const textMesh = new THREE.Mesh(textGeo, textMat);
+            textMesh.position.z = 1.73; 
+            group.add(textMesh);
+
+            return group;
+        }
+
+        function create3DImagePlaceholder() {
+            const group = new THREE.Group();
+
+            const borderGeo = new THREE.BoxGeometry(3.9, 5.1, 0.25);
+            const borderMat = new THREE.MeshBasicMaterial({
+                color: 0xff4400,
+                toneMapped: false
+            });
+            const borderMesh = new THREE.Mesh(borderGeo, borderMat);
+            group.add(borderMesh);
+
+            const cardCanvas = document.createElement('canvas');
+            const cardCtx = cardCanvas.getContext('2d');
+            cardCanvas.width = 512;
+            cardCanvas.height = 700;
+
+            const cardTex = new THREE.CanvasTexture(cardCanvas);
+            const cardMat = new THREE.MeshBasicMaterial({ map: cardTex });
+            const cardGeo = new THREE.PlaneGeometry(3.5, 4.7);
+            const cardMesh = new THREE.Mesh(cardGeo, cardMat);
+            cardMesh.position.z = 0.14;
+            group.add(cardMesh);
+
+            function drawCard(loadedImage) {
+                cardCtx.fillStyle = '#060114';
+                cardCtx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+
+                if (loadedImage) {
+                    const imgWidth = loadedImage.width;
+                    const imgHeight = loadedImage.height;
+                    const targetWidth = 452; 
+                    const targetHeight = 450; 
+                    const targetX = 30;
+                    const targetY = 30;
+
+                    const imgRatio = imgWidth / imgHeight;
+                    const targetRatio = targetWidth / targetHeight;
+
+                    let sx, sy, sWidth, sHeight;
+                    if (imgRatio > targetRatio) {
+                        sHeight = imgHeight;
+                        sWidth = imgHeight * targetRatio;
+                        sx = (imgWidth - sWidth) / 2;
+                        sy = 0;
+                    } else {
+                        sWidth = imgWidth;
+                        sHeight = imgWidth / targetRatio;
+                        sx = 0;
+                        sy = (imgHeight - sHeight) / 2;
+                    }
+
+                    cardCtx.drawImage(loadedImage, sx, sy, sWidth, sHeight, targetX, targetY, targetWidth, targetHeight);
+                } else {
+                    const grad = cardCtx.createLinearGradient(0, 0, 512, 700);
+                    grad.addColorStop(0, '#1a0b36');
+                    grad.addColorStop(1, '#060114');
+                    cardCtx.fillStyle = grad;
+                    cardCtx.fillRect(30, 30, 452, 450);
+                }
+
+                cardCtx.strokeStyle = 'rgba(255, 60, 0, 0.1)';
+                cardCtx.lineWidth = 4;
+                for (let i = 0; i < cardCanvas.width; i += 40) {
+                    cardCtx.beginPath();
+                    cardCtx.moveTo(i, 0);
+                    cardCtx.lineTo(i, cardCanvas.height);
+                    cardCtx.stroke();
+                }
+
+                cardCtx.strokeStyle = '#ff5500';
+                cardCtx.lineWidth = 16;
+                cardCtx.strokeRect(30, 30, cardCanvas.width - 60, cardCanvas.height - 60);
+
+                cardCtx.font = 'italic bold 55px "Arial Black", sans-serif';
+                cardCtx.fillStyle = '#ffffff';
+                cardCtx.textAlign = 'center';
+                cardCtx.shadowColor = '#ff3c00';
+                cardCtx.shadowBlur = 20;
+                cardCtx.fillText('by Neehal', cardCanvas.width / 2, 600);
+                cardCtx.shadowBlur = 0; 
+
+                cardTex.needsUpdate = true;
+            }
+
+            drawCard(null);
+
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.src = 'let.png';
+            img.onload = function() {
+                drawCard(img);
+            };
+
+            return group;
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsed = clock.getElapsedTime();
+            const cycleTime = elapsed % 16; 
+
+            sun1.position.y = -6;
+            sun2.position.y = -6;
+            sun3.position.y = -6;
+            imgPlaceholder.position.y = -7;
+
+            sun1.rotation.z = Math.sin(elapsed * 0.4) * 0.08;
+            sun2.rotation.z = Math.cos(elapsed * 0.4) * 0.08;
+            sun3.rotation.z = Math.sin(elapsed * 0.3) * 0.08;
+
+            if (cycleTime < 4) {
+                const t = cycleTime / 4; 
+                sun1.position.y = -6 + Math.sin(t * Math.PI) * 11.5;
+                sun1.position.x = -3.5 + (t * 2);
+
+                hemiLight.color.setHex(0x00d2ff);
+                glowLight.color.setHex(0x00a8ff);
+            } 
+            else if (cycleTime >= 4 && cycleTime < 8) {
+                const t = (cycleTime - 4) / 4;
+                sun2.position.y = -6 + Math.sin(t * Math.PI) * 11.5;
+                sun2.position.x = -1 + (t * 2);
+
+                hemiLight.color.setHex(0xffdd44);
+                glowLight.color.setHex(0xffea00);
+            } 
+            else if (cycleTime >= 8 && cycleTime < 12) {
+                const t = (cycleTime - 8) / 4;
+                sun3.position.y = -6 + Math.sin(t * Math.PI) * 11.5;
+                sun3.position.x = 1.5 + (t * 2);
+
+                hemiLight.color.setHex(0xff5500);
+                glowLight.color.setHex(0xffaa44);
+            } 
+            else {
+                const t = (cycleTime - 12) / 4;
+                imgPlaceholder.position.y = -7 + Math.sin(t * Math.PI) * 12.5;
+                imgPlaceholder.rotation.y = Math.sin(elapsed * 2) * 0.15; 
+
+                hemiLight.color.setHex(0x3a7bd5);
+                glowLight.color.setHex(0x00d2ff);
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+    </script>
+</body>
+</html>
